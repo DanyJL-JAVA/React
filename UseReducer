@@ -41,7 +41,8 @@ const App = () => {
 
         return {
 
-          count: state.count + 1
+// Prevent count from going above 20
+count : Math.min(20,state.count + 1)
 
         }
 
@@ -50,7 +51,9 @@ const App = () => {
 
         return {
 
-          count: state.count - 1
+// Prevent count from going below 0
+count : Math.max(0,state.count - 1)
+       
 
         }
 
