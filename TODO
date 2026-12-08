@@ -64,10 +64,12 @@ setTodos(todos.filter((todo) => todo.id !== Id));
 
 const completeIt = (Id) => {
 
+// *Note -> If there is "True (or) False" is Performed. Just Give (!) Symbol before Changing Value Variable state. So, that It Can easily get the Changing status.
+
 setTodos(
    todos.map((todo) =>
         todo.id === Id
-          ? { ...todo, complete: !todo.complete }
+          ? { ...todo, complete: !todo.complete } 
           : todo
       )
       )
