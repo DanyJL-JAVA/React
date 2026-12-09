@@ -5,6 +5,18 @@ import {useState} from "react";
 const App = () => {
 
 
+// 0
+// : 
+// {Ques: 'What is the color of the sky?', ans: 'Blue'}
+// 1
+// : 
+// {Ques: 'What is the color of the mango ?', ans: 'yellow'}
+// 2
+// : 
+// {Ques: 'National Bird of India?', ans: 'Peacock'}
+// length
+// : 
+
 const arr = [
 
   {
@@ -22,7 +34,8 @@ const arr = [
   
 ];
 
-const [openIndex,setOpenIndex] = useState(null);
+
+const [openIndex,setOpenIndex] = useState(null); // *Note -> 'Index' related things must be in 'null'.
 
 
 return(
@@ -32,6 +45,12 @@ return(
 {arr.map((a,Index) => 
 <div key = {Index}>
 <div className = "OverAllDiv"
+
+// FYI -  border: "1px solid #ddd",
+// border	Creates an outline around an element
+// 1px	Thickness of the border
+// solid	Continuous line without gaps
+// #ddd	Light-grey colour (short form of #dddddd)
 
 style = {{
   padding : '10px',
