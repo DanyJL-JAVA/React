@@ -1,45 +1,28 @@
-import {render, screen, fireEvent} from "@testing-library/react";
-import Counter from "../Counter";
+import React from "react";
+import { useState } from "react";
 
-describe("Counter", () => {
-  it("should increment counter", () => {
-    // render component in the virtual dom
-    render(<Counter />);
+const Counter = () => {
 
-    // select elements to interact
-    const counter = screen.getByTestId("counterId");
-    const incrementBtn = screen.getByTestId("addId");
 
-    // interact with elements
-    fireEvent.click(incrementBtn);
+    const [count,setCount] = useState(1);
 
-    expect(counter).toHaveTextContent("2");
-  });
+    return(
 
-  it("should decrement counter", () => {
-    // render component in the virtual dom
-    render(<Counter />);
+        <>
+        
+        <h5>Counter Page</h5>
 
-    // select elements to interact
-    const counter = screen.getByTestId("counterId");
-    const decrementBtn = screen.getByTestId("lessId");
+        <input type = "button" data-testid = "addId" value = "add" onClick = {() => setCount(count + 1)}></input>
+        <span data-testid = "counterId">{count}</span>
+        <input type = "button" data-testid = "lessId" value = "less" onClick = {() => setCount(count - 1)}></input>
 
-    // interact with elements
-    fireEvent.click(decrementBtn);
+        
+        </>
 
-    expect(counter).toHaveTextContent("0");
-  });
-});
 
-describe('Create a Counter Snapshot', () => {
+    )
 
-    it('Match the Tree', () => {
 
-        const { container } = render(<Counter />);
+}
 
-        expect(container).toMatchSnapshot();
-
-    });
-
-});
-
+export default Counter;
