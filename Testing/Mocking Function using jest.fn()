@@ -26,7 +26,7 @@ import App from '../../App';
 test('Check button click', async () => {
 
   // Create a fake function
-  const mockFunction = jest.fn(); // jest.fn() = Create a fake function.
+  const mockFunction = jest.fn(); // jest.fn() = Create a fake function. "Think : Jest Dot fn (as) Just For Fun".
   const user = userEvent.setup(); // Used for Easy User Interaction.
 
   // Render component
