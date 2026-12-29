@@ -77,7 +77,7 @@ test('Checking Whether the Function received John', async () => {
 
   // Returned Value
   mockFunction.mockReturnValue(10);
-  console.log("Printed  =>" + mockFunction()); // 10
+  console.log("Printed  =>" + mockFunction()); // 10 --> *Note : To Console the Mock Function, Write it with (MockFunction Name + ()).
 
   //Resolved Values
  mockFunction.mockResolvedValue(10);
