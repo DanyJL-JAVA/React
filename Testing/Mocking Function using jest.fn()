@@ -7,7 +7,7 @@ function App({myFunction}) {
 
   return (
     <div>
-      <button onClick={() => myFunction({name : "john"})}>
+      <button onClick={() => myFunction({name : "john"})}> // *Note : If you're gonna give a Parameter value to your function. You need to Denote () => before Function i.e : () -> myFunction({name : 'john'})
         Click Me
       </button>
     </div>
