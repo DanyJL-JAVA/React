@@ -33,7 +33,7 @@ test('Check button click', async () => {
   render(<App myFunction={mockFunction} />);
 
   // Click button
-  await user.click(screen.getByText('Click Me'));
+  await user.click(screen.getByText('Click Me')); // *We Need to Dclare Async/Await, because of userEvent. As it is an Asynchronous Operation.
 
   // Check whether function was called
   expect(mockFunction).toHaveBeenCalled();
