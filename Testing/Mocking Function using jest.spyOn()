@@ -1,0 +1,155 @@
+// MyComponent.jsx
+
+import React from "react";
+
+
+const MyComponent = () => {
+
+
+    const myFunction = (a) => {
+
+        alert(a.name);
+
+    }
+
+
+return(
+
+    <>
+    
+    <input type = "button" id = "btnId" data-testid = "tbtnId" className = "btnCls" value = "Click" onClick = {() => myFunction({name : 'john'})}></input>
+
+    
+    </>
+
+
+);
+
+
+}
+
+export default MyComponent;
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// MyComponent.spec.js
+
+import {render, screen} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import MyComponent from "../MyComponent";
+
+
+// *Note -> jest.spyOn() is Just Same as like the jest.fn()
+// jest.fn() -> Create a fake function.
+// jest.spyOn() -> Watches an EXISTING function. and Mock the Existing Function.
+
+describe('Tesing MyComonent', () => {
+
+    const MockFunction = jest.spyOn(window, 'alert') // Watches the existing alert function
+    .mockImplementation(() => {}); // (Replaces its behavior with an empty function) making the alert() Operation to refuse its work.
+    //Because we don't want the real alert box to appear during testing.We only want to check whether alert() was called.
+
+    const user = userEvent.setup(); // Making as like an user Interaction, It is an Asynchronous Operation.So, need to Apply Async/await.
+
+it('Checking the alert Called', async () => {
+
+    render(<MyComponent />); // rendering the Component
+
+    await user.click(screen.getByTestId('tbtnId')); // from the {data-testid} attribute Provided in the HTML elemenet.
+
+    expect(MockFunction).toHaveBeenCalled(); // Checking the Function alert() Called?
+
+
+});
+
+
+it('Checking How many times the Function Called', async () => {
+
+    render(<MyComponent />);
+
+    await user.click(screen.getByTestId('tbtnId'));
+
+    expect(MockFunction).toHaveBeenCalledTimes(1); // Checks How Many times the alert() Called.
+
+});
+
+
+it('Checking the Inputs got Inserted', async () => {
+
+
+    render(<MyComponent/>);
+
+    await user.click(screen.getByTestId('tbtnId'));
+
+    expect(MockFunction).toHaveBeenCalledWith('john'); // Checks the Parameter the Function recived are not.
+
+    // 1. assertion
+
+    MockFunction.mockReturnValue(10);
+    console.log(MockFunction()); // 10 // Direct return Value. Without Promise.
+
+    // 2. assertion
+
+    MockFunction.mockResolvedValue(30); // mockResolvedValue -> is an Asynchronous operation Works With Promise, So need to Collect the Data By Using Await. Mostly used in API Calls.
+    const a = await MockFunction(); // await Because, it is an Asynchronous operation need to rcive the Data With await. or Else it will throw Promise Error.
+    console.log(a); // 30
+
+
+});
+
+
+
+});
+
+
+
+
+
+//
+// ⭐ Important: What Is mockImplementation()?
+
+// Look at this line:
+
+// const spy = jest.spyOn(window, "alert")
+//   .mockImplementation(() => {});
+ 
+
+// It contains two operations.
+
+// Code	Purpose
+// jest.spyOn(window, "alert")	Watches the existing alert function
+// .mockImplementation(() => {})	Replaces its behavior with an empty function
+
+// Why use mockImplementation()?
+
+// Because we don't want the real alert box to appear during testing.
+
+// We only want to check whether alert() was called.
+
+
+
+// 🔥 jest.spyOn() With and Without Mocking
+// Without mockImplementation()
+// const spy = jest.spyOn(calculator, "add");
+ 
+// calculator.add(10, 20);
+
+// ✅ The original addition function executes.
+
+// With mockImplementation()
+// const spy = jest.spyOn(calculator, "add")
+//   .mockImplementation(() => 100);
+ 
+// const result = calculator.add(10, 20);
+ 
+// expect(result).toBe(100);
+ 
+// spy.mockRestore();
+
+// ✅ The original addition function does not execute.
+
+// Instead, Jest returns 100.
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
