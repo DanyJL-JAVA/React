@@ -1,0 +1,119 @@
+// App.jsx
+
+import React from "react";
+
+
+function App({myFunction}) {
+
+  return (
+    <div>
+      <button onClick={() => myFunction({name : "john"})}>
+        Click Me
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+
+// App.spec.js
+
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../../App';
+
+test('Check button click', async () => {
+
+  // Create a fake function
+  const mockFunction = jest.fn(); // jest.fn() = Create a fake function.
+  const user = userEvent.setup(); // Used for Easy User Interaction.
+
+  // Render component
+  render(<App myFunction={mockFunction} />);
+
+  // Click button
+  await user.click(screen.getByText('Click Me'));
+
+  // Check whether function was called
+  expect(mockFunction).toHaveBeenCalled();
+
+});
+
+test('How Much times button click', async () => {
+
+  // Create a fake function
+  const mockFunction = jest.fn();
+
+  const user = userEvent.setup();
+
+  // Render component
+  render(<App myFunction={mockFunction} />);
+
+  // Click button
+  await user.click(screen.getByText('Click Me'));
+
+  // Check whether function was called
+  expect(mockFunction).toHaveBeenCalledTimes(1);
+  
+
+});
+
+test('Checking Whether the Function received John', async () => {
+
+  // Create a fake function
+  const mockFunction = jest.fn();
+
+  const user = userEvent.setup();
+
+  // Render component
+  render(<App myFunction={mockFunction} />);
+
+  // Click button
+  await user.click(screen.getByText('Click Me'));
+
+  // Check whether function was called
+  expect(mockFunction).toHaveBeenCalledWith({name : "john"});
+
+  // Returned Value
+  mockFunction.mockReturnValue(10);
+  console.log("Printed  =>" + mockFunction()); // 10
+
+  //Resolved Values
+ mockFunction.mockResolvedValue(10);
+ const result = await mockFunction();
+ console.log(result); // 10
+
+  
+
+});
+
+
+// Note : jest.fn()
+
+// 1. jest.fn() -> Create a *fake function*. & render(<App myFunction={mockFunction} />); in this Code tells that the Original Function in App.jsx is temporarilly replaced as mockFunction, for Testing. And mockFunction() Call the fake function. and This Have No Body in Function It Just Be Delivered in Props in a Function.
+// 2. jest.spyOn() = Watch an existing function.
+// 3. toHaveBeenCalled() -> Check whether the Function was called?
+// 4. toHaveBeenCalledTimes(2) -> Check whether the Function was called twice?
+// 5. toHaveBeenCalledWith("John") -> Check whether the Functio received John?
+// 6. mockReturnValue(10) -> Meaning: Whenever we call the mock function, it immediately returns 10.
+// 7. MockResolvedValue(10) -> Meaning: It returns a Promise that resolves to 10. *We generally use this when testing API calls*. Like Asynchronous Functions.(Promise : That Will return a Result will Take Time.)
+
+
+// Differnce jest.fn() vs jest.spyOn()
+
+// jest.spyOn() : 
+
+
+// jest.fn() :
+
+// 1. Check whether a callback prop was called
+// 2. Check how many times a callback executed
+// 3. Check arguments passed to a callback
+
+// jest.spyOn()
+
+// 1. Check whether window.alert() was called
+// 2. Monitor an existing object method
+// 3. Replace an existing method temporarily
+ 
