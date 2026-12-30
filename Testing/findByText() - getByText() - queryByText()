@@ -1,0 +1,109 @@
+
+# App.jsx
+//////////
+
+import React, { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+
+  const showName = () => {
+    setTimeout(() => {
+      setName("John");
+    }, 1000);
+  };
+
+  return (
+    <div>
+      {/* <button onClick={showName}>Show Name</button> */}
+      <input type = "button" value = "Show Name" onClick = {showName}></input>
+      <p>{name}</p>
+    </div>
+  );
+}
+
+export default App;
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+// App.spec.js
+//////////////
+
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import App from "../../App";
+
+test("displays name after button click", async () => {
+  const user = userEvent.setup();
+
+  render(<App />);
+
+  await user.click(
+    screen.getByRole("button", { name : "Show Name" })
+  );
+
+  //1. findByText();
+  const name = await screen.findByText('John',{},{timeout: 2000}); // await -> beacuase it is a Promise based and it is Aynchronous.
+    
+  // (or) use waitFor() + getByText()
+
+  // const name = await waitFor(() => screen.getByText('John'));
+  
+  //2. queryByText()
+  const name1 = screen.queryByText('/John/i');
+  console.log("queryByText => " + name1); // Prints the Null Check on Console.
+
+  //3. getByText()
+  // const name2 = screen.getByText('/John/i'); // Throws Error in Console Comment And Run the Test to test others.
+  
+
+  
+  expect(name).toBeInTheDocument(); // findByText()
+  expect(name1).not.toBeInTheDocument(); // queryByText()
+  expect(name1).toBeNull(); // // queryByText()
+  
+});
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+// 1. findByText() - Asynchronous and retruns a Promise Value.
+// 2. getByText() - Text should present Immediatly.returns an *Exception, if the Text is Not Present.
+// 3. queryByText() - returns null if no match is found
+
+
+// findByText() => 
+
+//   const element = await screen.findByText(
+//   'Submit Order',           // 1. Text to search for (string, regex, or function)
+//   { exact: false },         // 2. Query options (TextMatchOptions)
+//   { timeout: 3000 }         // 3. Wait options (waitForOptions)
+// );
+
+
+
+// Breakdown of Arguments
+
+// • First Argument (TextMatch): The text you want to find. This can be a string ('Submit Order'), a regular expression (/submit order/i), or a custom matcher function.
+
+// • Second Argument (TextMatchOptions): Controls how the text is matched. Common options include:
+	
+//  • exact: Set to false for substring/case-insensitive matching (defaults to true).
+// 	• selector: Filter results to a specific CSS selector (e.g., 'button').
+// 	• ignore: Ignore specific elements like 'script, style'.
+
+// • Third Argument (waitForOptions): Controls how long and how often Testing Library checks the DOM before failing. Common options include:
+
+//  • timeout: Maximum time to wait in milliseconds (defaults to 1000).
+// 	• interval: How often to check the DOM in milliseconds (defaults to 50).
+// 	• container: The DOM node to search within (defaults to document.body).
+
+
+// (Note: Because findByText returns a Promise, make sure your test function is marked async and you await the result.)
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
