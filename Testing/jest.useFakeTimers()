@@ -1,0 +1,61 @@
+// Counter.jsx
+//////////////
+
+import React, { useState, useEffect } from "react";
+
+function Counter() {
+
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+
+    const timer = setInterval(() => {
+      setCount(prev => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+
+  }, []);
+
+  return <h1 data-testid = "tId">Count: {count}</h1>;
+}
+
+export default Counter;
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+Counter.spec.js
+////////////////
+
+import { render, screen, act, waitFor } from "@testing-library/react";
+import Counter from "../Counter";
+
+test("Checking setInterval", async () => {
+
+  jest.useFakeTimers();
+
+  render(<Counter />);
+
+  expect(screen.getByText("Count: 0")).toBeInTheDocument();
+
+  act(() => {
+    jest.advanceTimersByTime(3000);
+  });
+
+  expect(screen.getByText("Count: 3")).toBeInTheDocument();
+
+  jest.useRealTimers();
+
+
+  // const a = await screen.findByText('Count: 3' , {}, {timeout : 4000});
+
+  // expect(a).toBeInTheDocument();
+
+});
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
