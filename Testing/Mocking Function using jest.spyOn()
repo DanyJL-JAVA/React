@@ -153,3 +153,50 @@ it('Checking the Inputs got Inserted', async () => {
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+1. Dialogs & Popups
+
+• jest.spyOn(window, 'alert') – Browser alert boxes
+• jest.spyOn(window, 'confirm') – Confirmation dialogs (often paired with .mockReturnValue(true))
+• jest.spyOn(window, 'prompt') – Input prompts (often paired with .mockReturnValue('some text'))
+• jest.spyOn(window, 'open') – Opening new tabs or popup windows
+• jest.spyOn(window, 'close') – Closing the current window
+• jest.spyOn(window, 'print') – Triggering the browser print dialog
+
+2. Navigation & History
+
+• jest.spyOn(window.history, 'pushState') – Changing the URL without reloading
+• jest.spyOn(window.history, 'replaceState') – Replacing the current history entry
+• jest.spyOn(window.history, 'back') / 'forward' / 'go' – Navigating browser history
+(Note: Mocking window.location.assign or reload directly with spyOn often throws errors in newer Jest versions; usually, you redefine window.location instead).
+
+3. Timers & Animation
+
+• jest.spyOn(window, 'setTimeout') – Delayed execution (though jest.useFakeTimers() is usually preferred)
+• jest.spyOn(window, 'setInterval') – Repeated execution
+• jest.spyOn(window, 'clearTimeout') / 'clearInterval' – Clearing timers
+• jest.spyOn(window, 'requestAnimationFrame') – Smooth UI animations
+
+4. Events & Scrolling
+
+• jest.spyOn(window, 'addEventListener') – Tracking global event listeners (e.g., 'resize', 'keydown')
+• jest.spyOn(window, 'removeEventListener') – Tracking listener cleanup
+• jest.spyOn(window, 'dispatchEvent') – Triggering custom or native events
+• jest.spyOn(window, 'scrollTo') / 'scrollBy' – Page scrolling behavior
+
+5. Network & Storage
+
+• jest.spyOn(window, 'fetch') – Mocking HTTP network requests
+• jest.spyOn(Storage.prototype, 'setItem') – Mocking localStorage or sessionStorage (spying directly on window.localStorage sometimes fails depending on the jsdom version, so spying on Storage.prototype is the standard workaround).
+• jest.spyOn(Storage.prototype, 'getItem')
+• jest.spyOn(Storage.prototype, 'removeItem')
+
+6. Other Common Global Objects (Outside window)
+
+You aren't limited to window. You can use the exact same pattern on other built-in objects:
+• Console: jest.spyOn(console, 'log'), 'error', 'warn' (great for suppressing expected error logs during tests).
+• Document: jest.spyOn(document, 'getElementById'), 'querySelector', 'createElement', 'addEventListener'.
+• Math & Date: jest.spyOn(Math, 'random'), jest.spyOn(Date, 'now').
+• Navigator: jest.spyOn(navigator.clipboard, 'writeText') (for testing copy-to-clipboard features).
+
